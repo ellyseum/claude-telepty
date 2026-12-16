@@ -2,6 +2,7 @@
   "name": "@ellyseum/claude-telepty",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Interactive PTY terminal sessions over MCP",
   "main": "dist/mcp-server.js",
@@ -26,6 +27,17 @@
     "vitest": "^3.0.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["node-pty"]
+    "onlyBuiltDependencies": [
+      "node-pty"
+    ]
+  },
+  "author": {
+    "name": "Jocelyn Ellyse",
+    "email": "jocelyn@ellyseum.dev",
+    "url": "https://github.com/ellyseum"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ellyseum/claude-telepty.git"
   }
 }
