@@ -17,7 +17,7 @@
     "start": "node dist/mcp-server.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "node-pty": "^1.1.0",
     "@xterm/headless": "^5.5.0"
   },
