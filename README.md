@@ -1,11 +1,10 @@
-<h1 align="center">claude-telepty</h1>
+# claude-telepty
 
-<p align="center">
-  <a href="https://github.com/ellyseum/claude-telepty"><img src="https://img.shields.io/badge/Claude_Code-Plugin-blueviolet" alt="Claude Code Plugin"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"></a>
-</p>
+[![quality](https://github.com/ellyseum/claude-telepty/actions/workflows/quality.yml/badge.svg)](https://github.com/ellyseum/claude-telepty/actions/workflows/quality.yml)
+[![License: MIT](https://img.shields.io/github/license/ellyseum/claude-telepty)](LICENSE)
+[![Node 22](https://img.shields.io/badge/node-22-brightgreen)](.nvmrc)
 
-Interactive PTY terminal sessions for Claude Code. Gives Claude a real TTY for interactive prompts, TUIs, and shell sessions.
+A Claude Code plugin that gives the model real pseudo-terminals over MCP. It spawns processes under `node-pty`, renders their screen with `@xterm/headless`, and exposes spawn, send, read, resize and close tools, so Claude can drive interactive prompts, REPLs and TUIs that the Bash tool cannot.
 
 ## Why This Exists
 
@@ -14,14 +13,6 @@ Claude Code's Bash tool runs commands and returns output, but it can't handle in
 This plugin fixes that. It spawns real pseudo-terminals via `node-pty`, renders them with `@xterm/headless`, and exposes them as MCP tools.
 
 ## Quick Start
-
-```bash
-# Install from the Ellyseum plugin marketplace
-/plugin marketplace add ellyseum/claude-plugins
-/plugin install claude-telepty
-```
-
-### Alternative: Local Install
 
 ```bash
 git clone https://github.com/ellyseum/claude-telepty.git
@@ -114,13 +105,13 @@ Claude: [spawns PTY: psql -U postgres mydb]
 
 ### Tool Details
 
-**`pty_spawn`** — Creates a session and returns its ID + initial screen state.
+**`pty_spawn`**: Creates a session and returns its ID + initial screen state.
 
 ```json
 { "command": "python3", "cols": 80, "rows": 24, "cwd": "/home/user/project" }
 ```
 
-**`pty_send`** — Sends keystrokes and waits for output to settle before returning.
+**`pty_send`**: Sends keystrokes and waits for output to settle before returning.
 
 ```json
 { "session_id": "abc-123", "input": "print('hello')\n", "wait_ms": 200 }
@@ -128,7 +119,7 @@ Claude: [spawns PTY: psql -U postgres mydb]
 
 The `wait_ms` parameter (default 200ms) controls how long to wait after the last output before returning. For slow commands, `max_wait_ms` (default 10s) caps the total wait.
 
-**`pty_read`** — Returns the current screen buffer without sending any input. Useful for checking if a long-running command has finished.
+**`pty_read`**: Returns the current screen buffer without sending any input. Useful for checking if a long-running command has finished.
 
 ```json
 { "session_id": "abc-123", "scrollback": 100 }
@@ -152,11 +143,10 @@ The `wait_ms` parameter (default 200ms) controls how long to wait after the last
 ```
 claude-telepty/
 ├── .claude-plugin/           # Plugin metadata + MCP server registration
-├── skills/
-│   └── pty/                  # /pty skill reference
 ├── src/
 │   ├── mcp-server.ts         # MCP stdio server (in-process PTY)
 │   ├── session-manager.ts    # PTY session lifecycle + xterm rendering
+│   ├── session-manager.test.ts
 │   ├── backend.ts            # node-pty spawn wrapper
 │   └── types.ts              # Type definitions
 └── README.md
@@ -164,9 +154,20 @@ claude-telepty/
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 22 (the version CI builds and tests on)
+- pnpm
 - `node-pty` native addon (auto-compiles on install)
+
+## Development
+
+```bash
+pnpm install
+pnpm build
+pnpm test
+```
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
+
+Built by [Ellyseum](https://github.com/ellyseum). This repository does not accept outside contributions; issues are welcome.
